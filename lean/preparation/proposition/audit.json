@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The partition of size zero is empty. Every nonempty partition has a positive largest part, and equal parts are allowed.",
+      "clause": "partition-domain",
+      "conclusion": "The multiset model represents each partition once and preserves every occurrence of a repeated part.",
+      "definitions": "A native partition is a finite multiset of positive naturals that sum to the size. Decreasing part order describes the same multiset.",
+      "dependencies": "Mathlib supplies the positive multiset, its sum condition and a finite enumeration at each size.",
+      "hypotheses": "Positivity belongs to the native partition type and holds for every part used to index a prime.",
+      "nonvacuity": "The empty partition of zero and the singleton partition of one witness the two cases of the definition.",
+      "quantifiers": "The definitions apply to every partition of each natural size indexed by the cumulative sum.",
+      "scope_and_credit": "The positive multiset and decreasing part notation are given by Lagarias and Sun in Section Two on printed page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition takes the perimeter branch with value one and yields the empty product with value one. Positive parts make the paper's zero-index prime convention immaterial.",
+      "clause": "perimeter-and-supernorm",
+      "conclusion": "The perimeter is the largest part plus the part count less one. The supernorm is the product of the primes indexed by all the parts.",
+      "definitions": "Finite set supremum selects the largest part, multiset cardinality counts occurrences, and the mapped product attaches a prime to each occurrence.",
+      "dependencies": "Mathlib provides finite set supremum on naturals, multiset cardinality and product, and zero based prime enumeration.",
+      "hypotheses": "A nonempty partition has positive largest part and cardinality, so natural subtraction of one in the perimeter is exact.",
+      "nonvacuity": "The singleton containing one has perimeter one and supernorm two. Each occurrence of a repeated part contributes its prime.",
+      "quantifiers": "Both statistics apply to every partition, with explicit conventions for the empty partition.",
+      "scope_and_credit": "Lagarias and Sun state the perimeter, prime indexing and supernorm conventions in Sections Two dot One and Two dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size zero term contains the empty partition, whose perimeter and weight are both one. It contributes at every cutoff used by the manuscript.",
+      "clause": "cumulative-reciprocal-sum",
+      "conclusion": "Each eligible partition appears exactly once at its own size, and each ineligible partition adds zero. This gives the cumulative sum in Equation Three dot Five.",
+      "definitions": "The outer range includes the square of the cutoff. Each eligible partition contributes the real reciprocal of its natural supernorm.",
+      "dependencies": "Mathlib supplies the finite type of partitions at a natural size and the real coercion needed to take a reciprocal.",
+      "hypotheses": "For each eligible nonempty partition the largest part and part count are both at most the cutoff, so their product bounds its size by the square of the cutoff.",
+      "nonvacuity": "At cutoff two and above the empty partition and the singleton containing one both contribute, with positive supernorms.",
+      "quantifiers": "For each natural cutoff, all partitions in each enumerated size are tested against the inclusive perimeter bound.",
+      "scope_and_credit": "Lagarias and Sun define the inclusive cumulative perimeter statistic in Equation Three dot Five on printed page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean supplies total logarithm values at cutoffs zero and one. Those two indices can be dropped from the natural tail.",
+      "clause": "centered-remainder",
+      "conclusion": "The subtractive sign, common exponential factor and two logarithmic terms agree with the centering in Equation Three dot Ten.",
+      "definitions": "The remainder subtracts the exponential of the Euler–Mascheroni constant multiplied by the sum of the natural logarithm and its iterate.",
+      "dependencies": "The centering uses Mathlib real natural logarithm, real exponential and the Euler–Mascheroni constant.",
+      "hypotheses": "A natural cutoff of at least two is positive and has positive natural logarithm, so both logarithms have their usual real meaning.",
+      "nonvacuity": "There are arbitrarily large indices where the finite sum and both logarithms define the stated real remainder.",
+      "quantifiers": "The real expression is evaluated along the natural index tail, which eventually lies inside the domain of the manuscript.",
+      "scope_and_credit": "Lagarias and Sun establish a bounded remainder after removing these terms. Its exact limiting value is the additional obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eventual bound includes the threshold itself. The totalized logarithm values at the first two indices have no effect on convergence.",
+      "clause": "zero-limit",
+      "conclusion": "The proof direction establishes a zero limit. Uniqueness excludes the negative limit predicted in the source.",
+      "definitions": "The neighborhood filter at zero expresses vanishing absolute distance from zero for the remainder along the natural atTop filter.",
+      "dependencies": "Mathlib provides natural atTop and real neighborhoods. Metric convergence gives the absolute error bound, and real limits are unique.",
+      "hypotheses": "The threshold may be increased to at least two. The bound is then required at every later index for the chosen tolerance.",
+      "nonvacuity": "The natural numbers have an unbounded tail after each threshold, and every positive tolerance specifies a real neighborhood of zero.",
+      "quantifiers": "For every positive real tolerance there is a natural threshold so that every natural index at or above it meets the error bound.",
+      "scope_and_credit": "Lagarias and Sun raised the explicit constant question and expected a negative sign. The implementation handoff supplies the written derivation of the value zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0206b7ed29458e2a624b87176bfd1a34616612b72dfbe6a9cb1775fc27bdfb14",
+  "repository": "lean4human/L4H-20261211-215819-EB8A-CumulativePerimeterSupernormRemainderLimit",
+  "reviewer_operation": "site-review-ASi8MWc4_NlOIqGzJYIau0OdEYmHZw3p_-PZaQ8pCJQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph after Theorem Three dot Three states the limit question and the negative prediction. The definitions on printed pages four and five fix positive parts, multiplicities, perimeter, prime indexing and the empty partition. Equation Three dot Five fixes the inclusive cumulative sum, and Equation Three dot Ten fixes its two centering terms. The five clauses cover these definitions, the counted partitions, the centered expression, and the quantifiers and value of the limit. The manuscript credits the negative prediction to Lagarias and Sun and presents zero as the value to be established.",
+  "source_digest": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd",
+  "target_id": "proposition"
+}
