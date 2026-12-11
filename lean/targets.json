@@ -24,6 +24,30 @@
           "value": "该极限确定了累积周长求和的常数项，并量化了周长限制对总权重的影响。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition has perimeter and supernorm one. The first two cutoffs outside the displayed logarithmic domain can be dropped from the tail.",
+        "correspondence": {
+          "conclusion": "The target gives zero as the exact limit. Uniqueness excludes a negative limit and thereby answers the original sign prediction.",
+          "correspondence": "The natural atTop filter and real neighborhoods encode every positive tolerance, some natural threshold and every index at or above that threshold.",
+          "definitions": "Positive multiset parts, the largest part and count perimeter, the indexed prime product and the inclusive perimeter cutoff agree with the source.",
+          "hypotheses": "The displayed expression uses natural indices at least two so that both logarithms have their usual meaning. Those indices form an eventual tail.",
+          "reviewer": "site-review-ASi8MWc4_NlOIqGzJYIau0OdEYmHZw3p_-PZaQ8pCJQ",
+          "scope": "The target is the remainder after removing two terms from the cumulative perimeter statistic. The individual size and perimeter leading terms were separately posed.",
+          "source_statement": "The paragraph after Theorem Three dot Three in the first arXiv version asks about an explicit limit for the cumulative perimeter remainder and predicts a negative constant."
+        },
+        "dependencies": "The proposition uses Mathlib finite partitions, prime indexing, real logarithms and convergence. The largest part estimates in the paper are ingredients of the handoff argument.",
+        "domains": "The cutoffs and thresholds are natural numbers, tolerances and limits are real, and partitions are finite multisets of positive parts.",
+        "evidence": {
+          "audit_sha256": "c2e413a3cd00cb3082b615e750ac8d6679b2473b0cbc567f3bbe9c663e71e313",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0206b7ed29458e2a624b87176bfd1a34616612b72dfbe6a9cb1775fc27bdfb14"
+        },
+        "nonvacuity": "Every threshold has arbitrarily large natural indices above it. On that tail the two logarithms are defined and the cumulative sum includes the empty partition.",
+        "preparer": "site-publication-4504fbe88c34a71648c2eeb7912ecbc6dc78a401",
+        "reviewer": "site-review-ASi8MWc4_NlOIqGzJYIau0OdEYmHZw3p_-PZaQ8pCJQ",
+        "source_sha256": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd",
+        "target_digest": "93d587561d5197d3a9439fe3023b03c5dd2e528a4668794dfaa3f88547e7fda9"
+      },
       "source": {
         "authors": [
           "Jeffrey C. Lagarias",
@@ -35,7 +59,7 @@
         "revision": "4504fbe88c34a71648c2eeb7912ecbc6dc78a401",
         "sha256": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "93d587561d5197d3a9439fe3023b03c5dd2e528a4668794dfaa3f88547e7fda9"
     }
   }

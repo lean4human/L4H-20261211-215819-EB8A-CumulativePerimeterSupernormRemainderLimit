@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An integer partition is a finite multiset of positive integers, written for a nonempty partition as $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$ with $\\lambda_1\\ge\\cdots\\ge\\lambda_r\\ge 1$.",
+      "id": "partition-domain",
+      "lean_fragment": "  let supernorm := fun {size : ℕ} (partition : Nat.Partition size) =>\n    (partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its perimeter and supernorm are\n$$\n\\operatorname{per}(\\lambda)=\\lambda_1+r-1,\\qquad\n\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i},\n$$\nwhere $p_k$ is the $k$th prime in increasing order, starting with $p_1=2$. The empty partition has perimeter one and supernorm one. Repeated parts contribute with their full multiplicities.",
+      "id": "perimeter-and-supernorm",
+      "lean_fragment": "  let supernorm := fun {size : ℕ} (partition : Nat.Partition size) =>\n    (partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod\n  let perimeter := fun {size : ℕ} (partition : Nat.Partition size) =>\n    if partition.parts.card = 0 then 1\n    else partition.parts.toFinset.sup (fun part => part) + partition.parts.card - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widehat C_{\\mathrm{per}}(n)=\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)\\le n}\\frac{1}{\\widehat N(\\lambda)}.",
+      "id": "cumulative-reciprocal-sum",
+      "lean_fragment": "  let cumulative := fun n : ℕ =>\n    Finset.sum (Finset.range (n * n + 1)) (fun size =>\n      Finset.sum Finset.univ (fun partition : Nat.Partition size =>\n        if perimeter partition ≤ n then 1 / (supernorm partition : ℝ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each natural number $n\\ge 2$, let\n$$\nR(n)=\\widehat C_{\\mathrm{per}}(n)-e^\\gamma(\\log n+\\log\\log n),\n\\qquad\n\\widehat C_{\\mathrm{per}}(n)=\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)\\le n}\\frac{1}{\\widehat N(\\lambda)}.\n$$",
+      "id": "centered-remainder",
+      "lean_fragment": "    (fun n : ℕ =>\n      cumulative n -\n        Real.exp Real.eulerMascheroniConstant *\n          (Real.log (n : ℝ) + Real.log (Real.log (n : ℝ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lagarias and Sun asked about an explicit limiting constant and expected it to be negative. Determine the limit of $R(n)$ as $n$ tends to infinity. The exact value to establish is zero. That is, show that for every real $\\varepsilon>0$ there is a natural number $N\\ge 2$ such that $|R(n)|<\\varepsilon$ for every natural number $n\\ge N$.",
+      "id": "zero-limit",
+      "lean_fragment": "  Filter.Tendsto\n    (fun n : ℕ =>\n      cumulative n -\n        Real.exp Real.eulerMascheroniConstant *\n          (Real.log (n : ℝ) + Real.log (Real.log (n : ℝ))))\n    Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4504fbe88c34a71648c2eeb7912ecbc6dc78a401",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a proof that the remainder tends to zero along the natural cutoffs. This gives an explicit value for the limit and settles the sign predicted in the source.",
+      "credit": "Jeffrey C. Lagarias and Chenyang Sun posed the question and predicted a negative constant. They proved the bounded perimeter remainder and the vanishing largest part remainder. The implementation handoff supplies the written argument for the zero perimeter limit.",
+      "motivation": "The bounded remainder leaves the constant term of the cumulative perimeter sum undetermined. Its exact limit measures the effect of the perimeter restriction after the two logarithmic terms are removed.",
+      "statement": "For each natural number $n\\ge 2$, let\n$$\nR(n)=\\widehat C_{\\mathrm{per}}(n)-e^\\gamma(\\log n+\\log\\log n),\n\\qquad\n\\widehat C_{\\mathrm{per}}(n)=\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)\\le n}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nLagarias and Sun asked about an explicit limiting constant and expected it to be negative. Determine the limit of $R(n)$ as $n$ tends to infinity. The exact value to establish is zero. That is, show that for every real $\\varepsilon>0$ there is a natural number $N\\ge 2$ such that $|R(n)|<\\varepsilon$ for every natural number $n\\ge N$.",
+      "title": "The limiting remainder in cumulative perimeter supernorm sums"
+    },
+    "zh": {
+      "contribution": "形式化目标要求证明余项沿自然数指标趋于零，从而给出原论文所问的显式极限值，并判定作者预期的符号。",
+      "credit": "杰弗里·拉加里亚斯和孙晨阳提出极限问题并预期常数为负。他们证明了累积周长和的余项有界及累积最大部件和的余项趋零。本次实现交接给出了累积周长余项趋零的书面论证。",
+      "motivation": "累积周长倒数超范数和的有界余项留下了待定的常数项。求出余项的确切极限，可以说明扣除两个对数项后周长限制的影响。",
+      "statement": "对每个自然数 $n\\ge 2$，令\n$$\nR(n)=\\widehat C_{\\mathrm{per}}(n)-e^\\gamma(\\log n+\\log\\log n),\n\\qquad\n\\widehat C_{\\mathrm{per}}(n)=\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)\\le n}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nLagarias 与 Sun 提出余项是否趋于一个可明确给出的常数，并预期该常数为负。求 $n$ 趋于无穷时 $R(n)$ 的极限。待证的确切值为零，即对每个实数 $\\varepsilon>0$，存在自然数 $N\\ge 2$，使得每个自然数 $n\\ge N$ 都满足 $|R(n)|<\\varepsilon$。",
+      "title": "累积周长倒数超范数和的余项极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215819-EB8A-CumulativePerimeterSupernormRemainderLimit",
+  "review_scope": {
+    "boundary_cases": "The empty partition has perimeter and supernorm one. The first two cutoffs outside the displayed logarithmic domain can be dropped from the tail.",
+    "correspondence": {
+      "conclusion": "The target gives zero as the exact limit. Uniqueness excludes a negative limit and thereby answers the original sign prediction.",
+      "correspondence": "The natural atTop filter and real neighborhoods encode every positive tolerance, some natural threshold and every index at or above that threshold.",
+      "definitions": "Positive multiset parts, the largest part and count perimeter, the indexed prime product and the inclusive perimeter cutoff agree with the source.",
+      "hypotheses": "The displayed expression uses natural indices at least two so that both logarithms have their usual meaning. Those indices form an eventual tail.",
+      "reviewer": "site-review-ASi8MWc4_NlOIqGzJYIau0OdEYmHZw3p_-PZaQ8pCJQ",
+      "scope": "The target is the remainder after removing two terms from the cumulative perimeter statistic. The individual size and perimeter leading terms were separately posed.",
+      "source_statement": "The paragraph after Theorem Three dot Three in the first arXiv version asks about an explicit limit for the cumulative perimeter remainder and predicts a negative constant."
+    },
+    "dependencies": "The proposition uses Mathlib finite partitions, prime indexing, real logarithms and convergence. The largest part estimates in the paper are ingredients of the handoff argument.",
+    "domains": "The cutoffs and thresholds are natural numbers, tolerances and limits are real, and partitions are finite multisets of positive parts.",
+    "nonvacuity": "Every threshold has arbitrarily large natural indices above it. On that tail the two logarithms are defined and the cumulative sum includes the empty partition.",
+    "preparer": "site-publication-4504fbe88c34a71648c2eeb7912ecbc6dc78a401",
+    "reviewer": "site-review-ASi8MWc4_NlOIqGzJYIau0OdEYmHZw3p_-PZaQ8pCJQ",
+    "source_sha256": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd",
+    "target_digest": "93d587561d5197d3a9439fe3023b03c5dd2e528a4668794dfaa3f88547e7fda9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey C. Lagarias",
+      "Chenyang Sun"
+    ],
+    "locator": "Section Three, subsection Two dot Three, printed page Eight, paragraph immediately following Theorem Three dot Three. The cumulative sum is Equation Three dot Five on printed page Seven.",
+    "path": "README.md",
+    "prior_credit": "Lagarias and Sun raised the limit question and predicted a negative sign. They established the bounded remainder for the perimeter sum and the vanishing remainder for the largest part sum. The zero limit in the formal target follows by additionally bounding the weight excluded by the perimeter condition.",
+    "revision": "4504fbe88c34a71648c2eeb7912ecbc6dc78a401",
+    "sha256": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd"
+  },
+  "source_digest": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd",
+  "sources": {
+    "README.md": {
+      "sha256": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let supernorm := fun {size : ℕ} (partition : Nat.Partition size) =>\n    (partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod\n  let perimeter := fun {size : ℕ} (partition : Nat.Partition size) =>\n    if partition.parts.card = 0 then 1\n    else partition.parts.toFinset.sup (fun part => part) + partition.parts.card - 1\n  let cumulative := fun n : ℕ =>\n    Finset.sum (Finset.range (n * n + 1)) (fun size =>\n      Finset.sum Finset.univ (fun partition : Nat.Partition size =>\n        if perimeter partition ≤ n then 1 / (supernorm partition : ℝ) else 0))\n  Filter.Tendsto\n    (fun n : ℕ =>\n      cumulative n -\n        Real.exp Real.eulerMascheroniConstant *\n          (Real.log (n : ℝ) + Real.log (Real.log (n : ℝ))))\n    Filter.atTop (nhds (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "93d587561d5197d3a9439fe3023b03c5dd2e528a4668794dfaa3f88547e7fda9"
+  },
+  "target_id": "proposition"
+}
