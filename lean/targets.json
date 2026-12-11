@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215819-EB8A-CumulativePerimeterSupernormRemainderLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 2$, let\n$$\nR(n)=\\widehat C_{\\mathrm{per}}(n)-e^\\gamma(\\log n+\\log\\log n),\n\\qquad\n\\widehat C_{\\mathrm{per}}(n)=\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)\\le n}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nLagarias and Sun asked about an explicit limiting constant and expected it to be negative. Determine the limit of $R(n)$ as $n$ tends to infinity. The exact value to establish is zero. That is, show that for every real $\\varepsilon>0$ there is a natural number $N\\ge 2$ such that $|R(n)|<\\varepsilon$ for every natural number $n\\ge N$.",
+          "title": "The limiting remainder in cumulative perimeter supernorm sums",
+          "value": "The limit determines the constant term in the cumulative perimeter sum and quantifies the effect of imposing the perimeter cutoff."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 2$，令\n$$\nR(n)=\\widehat C_{\\mathrm{per}}(n)-e^\\gamma(\\log n+\\log\\log n),\n\\qquad\n\\widehat C_{\\mathrm{per}}(n)=\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)\\le n}\\frac{1}{\\widehat N(\\lambda)}.\n$$\nLagarias 与 Sun 提出余项是否趋于一个可明确给出的常数，并预期该常数为负。求 $n$ 趋于无穷时 $R(n)$ 的极限。待证的确切值为零，即对每个实数 $\\varepsilon>0$，存在自然数 $N\\ge 2$，使得每个自然数 $n\\ge N$ 都满足 $|R(n)|<\\varepsilon$。",
+          "title": "累积周长倒数超范数和的余项极限",
+          "value": "该极限确定了累积周长求和的常数项，并量化了周长限制对总权重的影响。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey C. Lagarias",
+          "Chenyang Sun"
+        ],
+        "locator": "Section Three, subsection Two dot Three, printed page Eight, paragraph immediately following Theorem Three dot Three. The cumulative sum is Equation Three dot Five on printed page Seven.",
+        "path": "README.md",
+        "prior_credit": "Lagarias and Sun raised the limit question and predicted a negative sign. They established the bounded remainder for the perimeter sum and the vanishing remainder for the largest part sum. The zero limit in the formal target follows by additionally bounding the weight excluded by the perimeter condition.",
+        "revision": "4504fbe88c34a71648c2eeb7912ecbc6dc78a401",
+        "sha256": "eb6ad63a54847feee26e6001525bb3611b488c138acff50767ecc1917bdd7cfd"
+      },
+      "state": "preparing",
+      "target_digest": "93d587561d5197d3a9439fe3023b03c5dd2e528a4668794dfaa3f88547e7fda9"
+    }
+  }
 }
